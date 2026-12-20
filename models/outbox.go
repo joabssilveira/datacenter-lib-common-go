@@ -90,6 +90,8 @@ type OutboxEventListenerProcess struct {
 	RetryCount    int64                            `json:"retryCount"`
 	Message       string                           `json:"message"`
 	CorrelationID string                           `json:"correlationId"`
+	// ultima atividade do agent sobre o registro
+	UpdatedAt time.Time `json:"updatedAt"`
 }
 
 // OutboxEventNotifyPayload é o conteúdo (pequeno, de propósito) enviado via pg_notify.
