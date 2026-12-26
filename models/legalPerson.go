@@ -14,17 +14,6 @@ type LegalPersonTypeOption struct {
 	AdditionalDesc string
 }
 
-var LegalPersonTypeOptions = map[LegalPersonTypes]LegalPersonTypeOption{
-	LegalPersonTypesPerson: {
-		Desc:           "Pessoa Física",
-		AdditionalDesc: "",
-	},
-	LegalPersonTypesCompany: {
-		Desc:           "Pessoa Jurídica",
-		AdditionalDesc: "",
-	},
-}
-
 type LegalPerson struct {
 	Model
 	UUID string           `json:"uuid"`
@@ -52,7 +41,6 @@ type LegalPerson struct {
 	Users []User `json:"users,omitempty"`
 }
 
-// novo
 type LegalPersonAddress struct {
 	UUID string `json:"uuid"`
 
@@ -69,7 +57,6 @@ type LegalPersonAddress struct {
 	Reference    *string `json:"reference,omitempty"`
 }
 
-// novo
 // DEFINICAO DOS DOCUMENTOS (TIPOS DE DOCUMENTOS) UTILIZADOS PELAS LEGAL PERSONS (RG, CNH)
 type IdentityDocument struct {
 	Model
@@ -90,7 +77,6 @@ type IdentityDocument struct {
 	LegalPersons                 []LegalPerson                 `json:"legalPersons,omitempty"`
 }
 
-// novo
 // ORGAOS EMISSORES DE DOCUMENTOS (TABELA DE SISTEMA)
 type IdentityDocumentIssuer struct {
 	UUID                         string                        `json:"uuid"`
@@ -99,7 +85,6 @@ type IdentityDocumentIssuer struct {
 	LegalPersonIdentityDocuments []LegalPersonIdentityDocument `json:"legalPersonIdentityDocuments,omitempty"`
 }
 
-// novo
 // INSTANCIAS DOS DOCUMENTOS DAS ENTIDADES (RG DE JOAO)
 type LegalPersonIdentityDocument struct {
 	UUID string `json:"uuid"`
@@ -136,7 +121,6 @@ const (
 	MaritalStatusCivilUnion MaritalStatus = "civil_union"
 )
 
-// novo
 // ETINIAS (TABELA DE SISTEMA)
 type Ethnicity struct {
 	UUID string `json:"uuid"`
@@ -155,9 +139,7 @@ const (
 	HandednessAmbidextrous Handedness = "ambidextrous"
 )
 
-// novo
 // PESSOA FISICA
-// novo
 type Person struct {
 	PersonHealth
 	LegalPersonUUID string       `json:"legalPersonUuid"`
@@ -215,7 +197,6 @@ const (
 	HealthConditionTypeOther               HealthConditionType = "other"
 )
 
-// novo
 // CATALOGO DE CONDICOES MEDICAS
 type HealthConditionCatalog struct {
 	UUID string `json:"uuid"`
@@ -230,7 +211,6 @@ type HealthConditionCatalog struct {
 	Persons []PersonHealthCondition `json:"persons,omitempty"` // virtual
 }
 
-// novo
 type PersonHealthCondition struct {
 	UUID string `json:"uuid"`
 
@@ -241,7 +221,6 @@ type PersonHealthCondition struct {
 	HealthConditionCatalog     *HealthConditionCatalog `json:"healthConditionCatalog,omitempty"` // virtual
 }
 
-// novo
 // MEDICAMENTOS
 type Medication struct {
 	UUID string `json:"uuid"`
@@ -254,7 +233,6 @@ type Medication struct {
 	Persons []PersonMedication `json:"persons,omitempty"` // virtual
 }
 
-// novo
 type PersonMedication struct {
 	UUID string `json:"uuid"`
 
@@ -265,7 +243,6 @@ type PersonMedication struct {
 	Medication     *Medication `json:"medication,omitempty"` // virtual
 }
 
-// novo
 type Company struct {
 	LegalPersonUUID string       `json:"legalPersonUuid"`
 	LegalPerson     *LegalPerson `json:"legalPerson,omitempty"`

@@ -27,9 +27,9 @@ const (
 	RouteIntegrationClientAuthorizations = "/integration-clients-authorizations"
 
 	RouteIdentityDocuments   = "/identity-documents"
-	RouteIdentityDocumentsID = "/identity-documents/:id"
+	RouteIdentityDocumentsID = "/identity-documents/{id}"
 
 	// hub
 	RouteHubSettings   = "/hub-settings"
-	RouteHubSettingsID = "/hub-settings/:id"
+	RouteHubSettingsID = "/hub-settings/{id}"
 )
