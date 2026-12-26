@@ -26,6 +26,12 @@ type Workgroup struct {
 	UsersGroups       []UsersGroup       `json:"usersGroups,omitempty"`
 	WorkgroupUnits    []WorkgroupUnit    `json:"workgroupUnits,omitempty"`
 
+	NationalIdDefaultIdentityDocumentPersonUUID *string           `json:"nationalIdDefaultIdentityDocumentPersonUuid,omitempty"`
+	NationalIdDefaultIdentityDocumentPerson     *IdentityDocument `json:"nationalIdDefaultIdentityDocumentPerson,omitempty"` // virtual
+
+	NationalIdDefaultIdentityDocumentCompanyUUID *string           `json:"nationalIdDefaultIdentityDocumentCompanyUuid,omitempty"`
+	NationalIdDefaultIdentityDocumentCompany     *IdentityDocument `json:"nationalIdDefaultIdentityDocumentCompany,omitempty"` // virtual
+
 	LicenseData *LicenseData `json:"licenseData"`
 }
 
