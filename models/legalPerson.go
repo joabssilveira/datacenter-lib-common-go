@@ -42,12 +42,14 @@ type LegalPerson struct {
 }
 
 type LegalPersonAddress struct {
+	Model
 	UUID string `json:"uuid"`
 
 	LegalPersonUUID string       `json:"legalPersonUuid"`
 	LegalPerson     *LegalPerson `json:"legalPerson,omitempty"`
 
-	// TODO: geographic_region
+	GeographicRegionUuid string            `json:"geographic_region_uuid,omitempty"`
+	GeographicRegion     *GeographicRegion `json:"geographic_region,omitempty"`
 
 	Street       string  `json:"street"`
 	Number       string  `json:"number"`
@@ -79,6 +81,7 @@ type IdentityDocument struct {
 
 // ORGAOS EMISSORES DE DOCUMENTOS (TABELA DE SISTEMA)
 type IdentityDocumentIssuer struct {
+	Model
 	UUID                         string                        `json:"uuid"`
 	Name                         string                        `json:"name"`
 	Code                         *string                       `json:"code,omitempty"`
@@ -87,6 +90,7 @@ type IdentityDocumentIssuer struct {
 
 // INSTANCIAS DOS DOCUMENTOS DAS ENTIDADES (RG DE JOAO)
 type LegalPersonIdentityDocument struct {
+	Model
 	UUID string `json:"uuid"`
 
 	LegalPersonUUID string       `json:"legalPersonUuid"`
@@ -123,6 +127,7 @@ const (
 
 // ETINIAS (TABELA DE SISTEMA)
 type Ethnicity struct {
+	Model
 	UUID string `json:"uuid"`
 
 	Name        string `json:"name"`
@@ -141,6 +146,7 @@ const (
 
 // PESSOA FISICA
 type Person struct {
+	Model
 	PersonHealth
 	LegalPersonUUID string       `json:"legalPersonUuid"`
 	LegalPerson     *LegalPerson `json:"legalPerson,omitempty"`
@@ -199,6 +205,7 @@ const (
 
 // CATALOGO DE CONDICOES MEDICAS
 type HealthConditionCatalog struct {
+	Model
 	UUID string `json:"uuid"`
 
 	WorkgroupUUID string     `json:"workgroupUuid"`
@@ -212,6 +219,7 @@ type HealthConditionCatalog struct {
 }
 
 type PersonHealthCondition struct {
+	Model
 	UUID string `json:"uuid"`
 
 	PersonUUID string  `json:"personUuid"`
@@ -223,6 +231,7 @@ type PersonHealthCondition struct {
 
 // MEDICAMENTOS
 type Medication struct {
+	Model
 	UUID string `json:"uuid"`
 
 	WorkgroupUUID string     `json:"workgroupUuid"`
@@ -234,6 +243,7 @@ type Medication struct {
 }
 
 type PersonMedication struct {
+	Model
 	UUID string `json:"uuid"`
 
 	PersonUUID string  `json:"personUuid"`
@@ -244,6 +254,7 @@ type PersonMedication struct {
 }
 
 type Company struct {
+	Model
 	LegalPersonUUID string       `json:"legalPersonUuid"`
 	LegalPerson     *LegalPerson `json:"legalPerson,omitempty"`
 
