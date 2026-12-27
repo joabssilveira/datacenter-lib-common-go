@@ -59,9 +59,9 @@ func setupTables() *gormigrate.Migration {
 	}
 }
 
-func setupFwd(fwd_reader_pwd string) *gormigrate.Migration {
+func setupFwd(fdw_reader_pwd string) *gormigrate.Migration {
 	return &gormigrate.Migration{
-		ID: "00000001_J_001_dcenter_fwd",
+		ID: "00000001_J_001_dcenter_fdw",
 		Migrate: func(tx *gorm.DB) error {
 			db := tx.Session(&gorm.Session{SkipDefaultTransaction: true})
 
@@ -77,7 +77,7 @@ func setupFwd(fwd_reader_pwd string) *gormigrate.Migration {
 						END IF;
 				END
 				$$;
-				`, pq.QuoteLiteral(fwd_reader_pwd), pq.QuoteLiteral(fwd_reader_pwd))
+				`, pq.QuoteLiteral(fdw_reader_pwd), pq.QuoteLiteral(fdw_reader_pwd))
 			if err := db.Exec(sql).Error; err != nil {
 				return err
 			}
@@ -117,7 +117,7 @@ type MigrateSettings struct {
 
 func Migrate(
 	db *dcenter_db_types.DcenterDb,
-	settings MigrateSettings, // definir o usuario fwd reader do dcenter
+	settings MigrateSettings, // definir o usuario fdw reader do dcenter
 ) error {
 	m := gormigrate.New(db.Db, gormigrate.DefaultOptions, []*gormigrate.Migration{
 		setupTables(),

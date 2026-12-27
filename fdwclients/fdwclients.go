@@ -1,9 +1,9 @@
-package dcenter_fwd_clients
+package dcenter_fdw_clients
 
 import (
 	"fmt"
 
-	dcenter_fwd_clients_settings "github.com/joabssilveira/datacenter-lib-common-go/fwdclients/settings"
+	dcenter_fdw_clients_settings "github.com/joabssilveira/datacenter-lib-common-go/fdwclients/settings"
 
 	"github.com/go-gormigrate/gormigrate/v2"
 	"github.com/lib/pq"
@@ -11,7 +11,7 @@ import (
 )
 
 // deve ser chamado em bancos que sao clients do hub
-func MigrateDCenterFwdClientSetup() *gormigrate.Migration {
+func MigrateDCenterFdwClientSetup() *gormigrate.Migration {
 	return &gormigrate.Migration{
 		ID: "00000001_J_001_dcenter_fdw_client_setup",
 		Migrate: func(tx *gorm.DB) error {
@@ -27,7 +27,7 @@ func MigrateDCenterFwdClientSetup() *gormigrate.Migration {
 				return err
 			}
 
-			// ENABLE FWD EXTENSION
+			// ENABLE FDW EXTENSION
 			if err := db.Exec(`CREATE EXTENSION IF NOT EXISTS postgres_fdw;`).Error; err != nil {
 				return err
 			}
@@ -46,9 +46,9 @@ func MigrateDCenterFwdClientSetup() *gormigrate.Migration {
 						END IF;
 					END $$;
 				`,
-				pq.QuoteLiteral(dcenter_fwd_clients_settings.Instance().DCenterFwdDbHost),
-				pq.QuoteLiteral(dcenter_fwd_clients_settings.Instance().DCenterFwdDbPort),
-				pq.QuoteLiteral(dcenter_fwd_clients_settings.Instance().DCenterFwdDbName),
+				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdDbHost),
+				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdDbPort),
+				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdDbName),
 			)
 
 			if err := db.Exec(sql).Error; err != nil {
@@ -70,7 +70,7 @@ func MigrateDCenterFwdClientSetup() *gormigrate.Migration {
 						OPTIONS (user 'dcenter_fdw_reader', password %s);
 					END IF;
 				END $$;
-				`, pq.QuoteLiteral(dcenter_fwd_clients_settings.Instance().DCenterFwdReaderPwd))
+				`, pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdReaderPwd))
 			if err := db.Exec(sql).Error; err != nil {
 				return err
 			}
