@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/go-gormigrate/gormigrate/v2"
-	dcmodels "github.com/joabssilveira/datacenter-lib-common-go/models"
+	dcenter_db_types "github.com/joabssilveira/datacenter-lib-common-go/db/types"
 	"github.com/lib/pq"
 	"gorm.io/gorm"
 )
@@ -30,40 +30,18 @@ func setupTables() *gormigrate.Migration {
 				return err
 			}
 
-			// if err := db.Exec(`CREATE COLLATION ignore_accents (
-			// 	provider = icu,
-			// 	locale = 'und-u-ks-level1',
-			// 	deterministic = false
-			// );`).Error; err != nil {
-			// 	return err
-			// }
-
 			// as tabelas devem ser criadas no schema dcenter e nao no public
 			if err := tx.AutoMigrate(
-				&dcmodels.Realm{},
-				&dcmodels.GeographicRegion{},
-				&dcmodels.RealmUnit{},
-				&dcmodels.Entity{},
-				&dcmodels.HealthConditionCatalog{},
-				&dcmodels.Medication{},
-				&dcmodels.EntityPersonData{},
-				&dcmodels.EntityPersonDataHealthCondition{},
-				&dcmodels.EntityPersonDataMedication{},
-				&dcmodels.EntityCompanyData{},
-				&dcmodels.IdentityDocument{},
-				&dcmodels.IdentityDocumentIssuer{},
-				&dcmodels.EntityIdentityDocument{},
-				&dcmodels.EntityAddress{},
+			// &dcmodels.Workgroup{},
 			); err != nil {
 				return err
 			}
 
 			if err := tx.Exec(`
 				CREATE UNIQUE INDEX IF NOT EXISTS
-				idx_entity_identity_documents_unique_active
-				ON dcenter.entity_identity_documents (
-						realm_name,
-						entity_uuid,
+				idx_legal_person_identity_documents_unique_active
+				ON dcenter.legal_person_identity_documents (
+						legal_person_uuid,
 						identity_document_uuid
 				)
 				WHERE deleted_at IS NULL
@@ -75,20 +53,7 @@ func setupTables() *gormigrate.Migration {
 		},
 		Rollback: func(tx *gorm.DB) error {
 			return tx.Migrator().DropTable(
-				&dcmodels.EntityAddress{},
-				&dcmodels.EntityIdentityDocument{},
-				&dcmodels.IdentityDocumentIssuer{},
-				&dcmodels.IdentityDocument{},
-				&dcmodels.EntityCompanyData{},
-				&dcmodels.EntityPersonDataMedication{},
-				&dcmodels.EntityPersonDataHealthCondition{},
-				&dcmodels.EntityPersonData{},
-				&dcmodels.Medication{},
-				&dcmodels.HealthConditionCatalog{},
-				&dcmodels.Entity{},
-				&dcmodels.RealmUnit{},
-				&dcmodels.GeographicRegion{},
-				&dcmodels.Realm{},
+			// &dcmodels.Workgroup{},
 			)
 		},
 	}
@@ -151,7 +116,7 @@ type MigrateSettings struct {
 }
 
 func Migrate(
-	db *dcenter_db_types.dcenterDb,
+	db *dcenter_db_types.DcenterDb,
 	settings MigrateSettings, // definir o usuario fwd reader do dcenter
 ) error {
 	m := gormigrate.New(db.Db, gormigrate.DefaultOptions, []*gormigrate.Migration{

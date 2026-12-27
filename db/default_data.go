@@ -7,13 +7,14 @@ import (
 	"strconv"
 	"strings"
 
-	"gitdcenter.com/google/uuid"
-	dcmodels "gitdcenter.com/joabssilveira/datacenter-lib-common-go/models"
+	"github.com/google/uuid"
+	dcenter_db_types "github.com/joabssilveira/datacenter-lib-common-go/db/types"
+	dcmodels "github.com/joabssilveira/datacenter-lib-common-go/models"
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
 
-func DefaultCountries(db *dcenter_db_types.dcenterDb) error {
+func DefaultCountries(db *dcenter_db_types.DcenterDb) error {
 	data, err := os.ReadFile("sysfiles/countries-ISO3166-1.json")
 	if err != nil {
 		return err
@@ -68,7 +69,7 @@ func DefaultCountries(db *dcenter_db_types.dcenterDb) error {
 	return nil
 }
 
-func DefaultBrazilStates(db *dcenter_db_types.dcenterDb) error {
+func DefaultBrazilStates(db *dcenter_db_types.DcenterDb) error {
 	data, err := os.ReadFile("sysfiles/brasil_estados.json")
 	if err != nil {
 		return err
@@ -139,7 +140,7 @@ func DefaultBrazilStates(db *dcenter_db_types.dcenterDb) error {
 	return nil
 }
 
-func DefaultBrazilCities(db *dcenter_db_types.dcenterDb) error {
+func DefaultBrazilCities(db *dcenter_db_types.DcenterDb) error {
 	data, err := os.ReadFile("sysfiles/brasil_relatorio_dtb_brasil_2025_municipios.json")
 	if err != nil {
 		return err
@@ -238,7 +239,7 @@ func isDistrictMunicipalSeat(cityName, districtName string) bool {
 	)
 }
 
-func DefaultBrazilDistricts(db *dcenter_db_types.dcenterDb) error {
+func DefaultBrazilDistricts(db *dcenter_db_types.DcenterDb) error {
 	data, err := os.ReadFile("sysfiles/brasil_relatorio_dtb_brasil_2025_distritos.json")
 	if err != nil {
 		return err

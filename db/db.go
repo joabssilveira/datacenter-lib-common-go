@@ -1,19 +1,20 @@
 package dcenter_db
 
 import (
-	dcenter_migrations "dcenter/dcenter-lib-common-go/db/migrations"
-	dcenter_settings "dcenter/dcenter-lib-common-go/settings"
 	"fmt"
 	fwork_go_common "fwork/fwork-go-common"
 	"log"
 	"sync"
 
+	dcenter_migrations "github.com/joabssilveira/datacenter-lib-common-go/db/migrations"
+	dcenter_db_types "github.com/joabssilveira/datacenter-lib-common-go/db/types"
+	dcenter_settings "github.com/joabssilveira/datacenter-lib-common-go/settings"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 )
 
 var (
-	Instance *dcenter_db_types.dcenterDb
+	Instance *dcenter_db_types.DcenterDb
 	once     sync.Once
 )
 
@@ -22,19 +23,19 @@ func InitDb(migrate bool, defaultData bool) {
 		dcenterSettings := dcenter_settings.Instance()
 
 		new, err := New(
-			dcenterSettings.dcenterDbConnStr(),
+			dcenterSettings.DCenterDbConnStr(),
 			fwork_go_common.Ternary(
 				migrate,
 				&dcenter_migrations.MigrateSettings{
-					FwdReaderPwd: dcenterSettings.dcenterFwdReaderPwd(),
+					FwdReaderPwd: dcenterSettings.DCenterFwdReaderPwd(),
 				},
 				nil,
 			),
 			defaultData)
 		if err != nil {
 			log.Fatalf("Failed to connect on database: connection string '%s'. Check .env file at %s: %s",
-				dcenterSettings.dcenterDbConnStr(),
-				dcenter_settings.SETTING_NAME_dcenterDbConnStr,
+				dcenterSettings.DCenterDbConnStr(),
+				dcenter_settings.SETTING_NAME_DCenterDbConnStr,
 				err.Error(),
 			)
 		}
@@ -42,7 +43,7 @@ func InitDb(migrate bool, defaultData bool) {
 	})
 }
 
-func New(connStr string, migrateSettings *dcenter_migrations.MigrateSettings, defaultData bool) (*dcenter_db_types.dcenterDb, error) {
+func New(connStr string, migrateSettings *dcenter_migrations.MigrateSettings, defaultData bool) (*dcenter_db_types.DcenterDb, error) {
 	db, err := gorm.Open(postgres.Open(connStr), &gorm.Config{
 		// Logger: logger.Default.LogMode(logger.Info),
 	})
@@ -52,7 +53,7 @@ func New(connStr string, migrateSettings *dcenter_migrations.MigrateSettings, de
 
 	fmt.Printf("Connected to db %s", connStr)
 
-	result := dcenter_db_types.dcenterDb{
+	result := dcenter_db_types.DcenterDb{
 		Db: db,
 	}
 
