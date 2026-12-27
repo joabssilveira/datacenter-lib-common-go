@@ -54,18 +54,46 @@ const (
 	OutboxEventStatusCanceled OutboxEventStatus = "canceled"
 )
 
+// cada subsistema tem suas tabelas de outbox, definidas por sufixo e schema
+// equivalente ao construtor de OutboxEventModel em datacenter-lib-server-ts
+const (
+	outboxSchemaDc = "dcenter"
+	outboxSufixDc  = "dc"
+)
+
+func OutboxEventTableName(schema string, sufix string) string {
+	return outboxTableName(schema, "outbox_events_"+sufix)
+}
+
+func OutboxEventListenerProcessTableName(schema string, sufix string) string {
+	return outboxTableName(schema, "outbox_event_listener_processes_"+sufix)
+}
+
+func outboxTableName(schema string, table string) string {
+	if schema == "" {
+		return table
+	}
+	return schema + "." + table
+}
+
 // representa o registro na tabela outbox_events
 // aqui nao ha necessidade de extender o tipo pelos subsistemas
 // diferente do ts, no go nao é permitido ter um EventType e um Payload com multiplos tipos
 // a integridade vai ficar comprometida mas é uma limitacao da linguagem
 type OutboxEvent struct {
-	ID                string                      `json:"id"`
-	IdempotencyKey    string                      `json:"idempotencyKey"`
-	EventType         OutboxEventType             `json:"eventType"`
-	Payload           json.RawMessage             `json:"payload"`
-	Status            OutboxEventStatus           `json:"status"`
-	CreatedAt         time.Time                   `json:"createdAt"`
-	ListenerProcesses *OutboxEventListenerProcess `json:"listenerProcesses"`
+	ID                string                      `json:"id" gorm:"column:id;primaryKey"`
+	IdempotencyKey    string                      `json:"idempotencyKey" gorm:"column:idempotency_key"`
+	EventType         OutboxEventType             `json:"eventType" gorm:"column:event_type"`
+	Payload           json.RawMessage             `json:"payload" gorm:"column:payload;type:jsonb;serializer:json"`
+	Status            OutboxEventStatus           `json:"status" gorm:"column:status"`
+	CreatedAt         time.Time                   `json:"createdAt" gorm:"column:created_at"`
+	ListenerProcesses *OutboxEventListenerProcess `json:"listenerProcesses" gorm:"foreignKey:OutboxEventID;references:ID"`
+}
+
+// tabela do datacenter. pra subsistemas com outro sufixo/schema:
+// db.Table(dcmodels.OutboxEventTableName("schema", "sufixo"))
+func (OutboxEvent) TableName() string {
+	return OutboxEventTableName(outboxSchemaDc, outboxSufixDc)
 }
 
 type OutboxEventListenerProcessStatus string
@@ -79,19 +107,25 @@ const (
 // representa a iteracao do agent em relacao ao outbox_events
 // no bando fica na tabela outbox_event_listener_processes
 type OutboxEventListenerProcess struct {
-	ID            string       `json:"id"`
-	ListenerID    string       `json:"listenerId"`
-	OutboxEventID string       `json:"outboxEventId"`
-	OutboxEvent   *OutboxEvent `json:"outboxEvent"`
+	ID            string       `json:"id" gorm:"column:id;primaryKey"`
+	ListenerID    string       `json:"listenerId" gorm:"column:listener_id"`
+	OutboxEventID string       `json:"outboxEventId" gorm:"column:outbox_event_id"`
+	OutboxEvent   *OutboxEvent `json:"outboxEvent" gorm:"foreignKey:OutboxEventID;references:ID"`
 
-	Status        OutboxEventListenerProcessStatus `json:"status"`
-	CreatedAt     time.Time                        `json:"createdAt"`
-	ProcessedAt   time.Time                        `json:"processedAt"`
-	RetryCount    int64                            `json:"retryCount"`
-	Message       string                           `json:"message"`
-	CorrelationID string                           `json:"correlationId"`
+	Status        OutboxEventListenerProcessStatus `json:"status" gorm:"column:status"`
+	CreatedAt     time.Time                        `json:"createdAt" gorm:"column:created_at"`
+	ProcessedAt   time.Time                        `json:"processedAt" gorm:"column:processed_at"`
+	RetryCount    int64                            `json:"retryCount" gorm:"column:retry_count"`
+	Message       string                           `json:"message" gorm:"column:message"`
+	CorrelationID string                           `json:"correlationId" gorm:"column:correlation_id"`
 	// ultima atividade do agent sobre o registro
-	UpdatedAt time.Time `json:"updatedAt"`
+	UpdatedAt time.Time `json:"updatedAt" gorm:"column:updated_at"`
+}
+
+// tabela do datacenter. pra subsistemas com outro sufixo/schema:
+// db.Table(dcmodels.OutboxEventListenerProcessTableName("schema", "sufixo"))
+func (OutboxEventListenerProcess) TableName() string {
+	return OutboxEventListenerProcessTableName(outboxSchemaDc, outboxSufixDc)
 }
 
 // OutboxEventNotifyPayload é o conteúdo (pequeno, de propósito) enviado via pg_notify.

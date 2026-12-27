@@ -1,0 +1,65 @@
+[
+  {
+    "name": "CPF",
+    "mask": "###.###.###-##",
+    "validation_regex": "^\\d{11}$",
+    "entity_type": "person",
+    "replacement": {
+      "#": "\\d"
+    }
+  },
+  {
+    "name": "CNPJ",
+    "mask": "##.###.###/####-@@",
+    "validation_regex": "^\\w{12}\\d{2}$",
+    "entity_type": "company",
+    "replacement": {
+      "#": "\\w",
+      "@": "\\d"
+    }
+  },
+  {
+    "name": "RG",
+    "mask": null,
+    "validation_regex": null,
+    "entity_type": "person",
+    "replacement": null
+  },
+  {
+    "name": "CNH",
+    "mask": "###########",
+    "validation_regex": "^\\d{11}$",
+    "entity_type": "person",
+    "replacement": {
+      "#": "\\d"
+    }
+  },
+  {
+    "name": "PIS/PASEP",
+    "mask": null,
+    "validation_regex": null,
+    "entity_type": "person",
+    "replacement": null
+  },
+  {
+    "name": "Titulo Eleitor",
+    "mask": null,
+    "validation_regex": null,
+    "entity_type": "person",
+    "replacement": null
+  },
+  {
+    "name": "Certidao de Nascimento",
+    "mask": null,
+    "validation_regex": null,
+    "entity_type": "person",
+    "replacement": null
+  },
+  {
+    "name": "Certidao de Casamento",
+    "mask": null,
+    "validation_regex": null,
+    "entity_type": "person",
+    "replacement": null
+  }
+]

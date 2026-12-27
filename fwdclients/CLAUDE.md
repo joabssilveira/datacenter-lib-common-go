@@ -1,0 +1,1 @@
+Os clients fwd do banco do datacenter importam as foreign tables no schema 'dcenter'

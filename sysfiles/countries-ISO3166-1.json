@@ -1,0 +1,604 @@
+[
+  {
+    "name": "Andorra",
+    "alpha2": "AD",
+    "alpha3": "AND",
+    "numeric_code": "020",
+    "phone_code": "+376"
+  },
+  {
+    "name": "Emirados Árabes Unidos",
+    "alpha2": "AE",
+    "alpha3": "ARE",
+    "numeric_code": "784",
+    "phone_code": "+971"
+  },
+  {
+    "name": "Afeganistão",
+    "alpha2": "AF",
+    "alpha3": "AFG",
+    "numeric_code": "004",
+    "phone_code": "+93"
+  },
+  {
+    "name": "Antígua e Barbuda",
+    "alpha2": "AG",
+    "alpha3": "ATG",
+    "numeric_code": "028",
+    "phone_code": "+1-268"
+  },
+  {
+    "name": "Anguilla",
+    "alpha2": "AI",
+    "alpha3": "AIA",
+    "numeric_code": "660",
+    "phone_code": "+1-264"
+  },
+  {
+    "name": "Albânia",
+    "alpha2": "AL",
+    "alpha3": "ALB",
+    "numeric_code": "008",
+    "phone_code": "+355"
+  },
+  {
+    "name": "Armênia",
+    "alpha2": "AM",
+    "alpha3": "ARM",
+    "numeric_code": "051",
+    "phone_code": "+374"
+  },
+  {
+    "name": "Angola",
+    "alpha2": "AO",
+    "alpha3": "AGO",
+    "numeric_code": "024",
+    "phone_code": "+244"
+  },
+  {
+    "name": "Antártida",
+    "alpha2": "AQ",
+    "alpha3": "ATA",
+    "numeric_code": "010",
+    "phone_code": "+672"
+  },
+  {
+    "name": "Argentina",
+    "alpha2": "AR",
+    "alpha3": "ARG",
+    "numeric_code": "032",
+    "phone_code": "+54"
+  },
+  {
+    "name": "Samoa Americana",
+    "alpha2": "AS",
+    "alpha3": "ASM",
+    "numeric_code": "016",
+    "phone_code": "+1-684"
+  },
+  {
+    "name": "Áustria",
+    "alpha2": "AT",
+    "alpha3": "AUT",
+    "numeric_code": "040",
+    "phone_code": "+43"
+  },
+  {
+    "name": "Austrália",
+    "alpha2": "AU",
+    "alpha3": "AUS",
+    "numeric_code": "036",
+    "phone_code": "+61"
+  },
+  {
+    "name": "Aruba",
+    "alpha2": "AW",
+    "alpha3": "ABW",
+    "numeric_code": "533",
+    "phone_code": "+297"
+  },
+  {
+    "name": "Azerbaijão",
+    "alpha2": "AZ",
+    "alpha3": "AZE",
+    "numeric_code": "031",
+    "phone_code": "+994"
+  },
+  {
+    "name": "Bósnia e Herzegovina",
+    "alpha2": "BA",
+    "alpha3": "BIH",
+    "numeric_code": "070",
+    "phone_code": "+387"
+  },
+  {
+    "name": "Barbados",
+    "alpha2": "BB",
+    "alpha3": "BRB",
+    "numeric_code": "052",
+    "phone_code": "+1-246"
+  },
+  {
+    "name": "Bangladesh",
+    "alpha2": "BD",
+    "alpha3": "BGD",
+    "numeric_code": "050",
+    "phone_code": "+880"
+  },
+  {
+    "name": "Bélgica",
+    "alpha2": "BE",
+    "alpha3": "BEL",
+    "numeric_code": "056",
+    "phone_code": "+32"
+  },
+  {
+    "name": "Burkina Faso",
+    "alpha2": "BF",
+    "alpha3": "BFA",
+    "numeric_code": "854",
+    "phone_code": "+226"
+  },
+  {
+    "name": "Bulgária",
+    "alpha2": "BG",
+    "alpha3": "BGR",
+    "numeric_code": "100",
+    "phone_code": "+359"
+  },
+  {
+    "name": "Bahrein",
+    "alpha2": "BH",
+    "alpha3": "BHR",
+    "numeric_code": "048",
+    "phone_code": "+973"
+  },
+  {
+    "name": "Burundi",
+    "alpha2": "BI",
+    "alpha3": "BDI",
+    "numeric_code": "108",
+    "phone_code": "+257"
+  },
+  {
+    "name": "Benim",
+    "alpha2": "BJ",
+    "alpha3": "BEN",
+    "numeric_code": "204",
+    "phone_code": "+229"
+  },
+  {
+    "name": "São Bartolomeu",
+    "alpha2": "BL",
+    "alpha3": "BLM",
+    "numeric_code": "652",
+    "phone_code": "+590"
+  },
+  {
+    "name": "Bermudas",
+    "alpha2": "BM",
+    "alpha3": "BMU",
+    "numeric_code": "060",
+    "phone_code": "+1-441"
+  },
+  {
+    "name": "Brunei",
+    "alpha2": "BN",
+    "alpha3": "BRN",
+    "numeric_code": "096",
+    "phone_code": "+673"
+  },
+  {
+    "name": "Bolívia",
+    "alpha2": "BO",
+    "alpha3": "BOL",
+    "numeric_code": "068",
+    "phone_code": "+591"
+  },
+  {
+    "name": "Países Baixos Caribenhos",
+    "alpha2": "BQ",
+    "alpha3": "BES",
+    "numeric_code": "535",
+    "phone_code": "+599"
+  },
+  {
+    "name": "Brasil",
+    "alpha2": "BR",
+    "alpha3": "BRA",
+    "numeric_code": "076",
+    "phone_code": "+55"
+  },
+  {
+    "name": "Bahamas",
+    "alpha2": "BS",
+    "alpha3": "BHS",
+    "numeric_code": "044",
+    "phone_code": "+1-242"
+  },
+  {
+    "name": "Butão",
+    "alpha2": "BT",
+    "alpha3": "BTN",
+    "numeric_code": "064",
+    "phone_code": "+975"
+  },
+  {
+    "name": "Botswana",
+    "alpha2": "BW",
+    "alpha3": "BWA",
+    "numeric_code": "072",
+    "phone_code": "+267"
+  },
+  {
+    "name": "Bielorrússia",
+    "alpha2": "BY",
+    "alpha3": "BLR",
+    "numeric_code": "112",
+    "phone_code": "+375"
+  },
+  {
+    "name": "Belize",
+    "alpha2": "BZ",
+    "alpha3": "BLZ",
+    "numeric_code": "084",
+    "phone_code": "+501"
+  },
+  {
+    "name": "Canadá",
+    "alpha2": "CA",
+    "alpha3": "CAN",
+    "numeric_code": "124",
+    "phone_code": "+1"
+  },
+  {
+    "name": "Suíça",
+    "alpha2": "CH",
+    "alpha3": "CHE",
+    "numeric_code": "756",
+    "phone_code": "+41"
+  },
+  {
+    "name": "Chile",
+    "alpha2": "CL",
+    "alpha3": "CHL",
+    "numeric_code": "152",
+    "phone_code": "+56"
+  },
+  {
+    "name": "China",
+    "alpha2": "CN",
+    "alpha3": "CHN",
+    "numeric_code": "156",
+    "phone_code": "+86"
+  },
+  {
+    "name": "Colômbia",
+    "alpha2": "CO",
+    "alpha3": "COL",
+    "numeric_code": "170",
+    "phone_code": "+57"
+  },
+  {
+    "name": "Costa Rica",
+    "alpha2": "CR",
+    "alpha3": "CRI",
+    "numeric_code": "188",
+    "phone_code": "+506"
+  },
+  {
+    "name": "Cuba",
+    "alpha2": "CU",
+    "alpha3": "CUB",
+    "numeric_code": "192",
+    "phone_code": "+53"
+  },
+  {
+    "name": "Tchéquia",
+    "alpha2": "CZ",
+    "alpha3": "CZE",
+    "numeric_code": "203",
+    "phone_code": "+420"
+  },
+  {
+    "name": "Alemanha",
+    "alpha2": "DE",
+    "alpha3": "DEU",
+    "numeric_code": "276",
+    "phone_code": "+49"
+  },
+  {
+    "name": "Dinamarca",
+    "alpha2": "DK",
+    "alpha3": "DNK",
+    "numeric_code": "208",
+    "phone_code": "+45"
+  },
+  {
+    "name": "República Dominicana",
+    "alpha2": "DO",
+    "alpha3": "DOM",
+    "numeric_code": "214",
+    "phone_code": "+1-809"
+  },
+  {
+    "name": "Argélia",
+    "alpha2": "DZ",
+    "alpha3": "DZA",
+    "numeric_code": "012",
+    "phone_code": "+213"
+  },
+  {
+    "name": "Equador",
+    "alpha2": "EC",
+    "alpha3": "ECU",
+    "numeric_code": "218",
+    "phone_code": "+593"
+  },
+  {
+    "name": "Estônia",
+    "alpha2": "EE",
+    "alpha3": "EST",
+    "numeric_code": "233",
+    "phone_code": "+372"
+  },
+  {
+    "name": "Egito",
+    "alpha2": "EG",
+    "alpha3": "EGY",
+    "numeric_code": "818",
+    "phone_code": "+20"
+  },
+  {
+    "name": "Espanha",
+    "alpha2": "ES",
+    "alpha3": "ESP",
+    "numeric_code": "724",
+    "phone_code": "+34"
+  },
+  {
+    "name": "Finlândia",
+    "alpha2": "FI",
+    "alpha3": "FIN",
+    "numeric_code": "246",
+    "phone_code": "+358"
+  },
+  {
+    "name": "França",
+    "alpha2": "FR",
+    "alpha3": "FRA",
+    "numeric_code": "250",
+    "phone_code": "+33"
+  },
+  {
+    "name": "Reino Unido",
+    "alpha2": "GB",
+    "alpha3": "GBR",
+    "numeric_code": "826",
+    "phone_code": "+44"
+  },
+  {
+    "name": "Grécia",
+    "alpha2": "GR",
+    "alpha3": "GRC",
+    "numeric_code": "300",
+    "phone_code": "+30"
+  },
+  {
+    "name": "Hong Kong",
+    "alpha2": "HK",
+    "alpha3": "HKG",
+    "numeric_code": "344",
+    "phone_code": "+852"
+  },
+  {
+    "name": "Hungria",
+    "alpha2": "HU",
+    "alpha3": "HUN",
+    "numeric_code": "348",
+    "phone_code": "+36"
+  },
+  {
+    "name": "Indonésia",
+    "alpha2": "ID",
+    "alpha3": "IDN",
+    "numeric_code": "360",
+    "phone_code": "+62"
+  },
+  {
+    "name": "Irlanda",
+    "alpha2": "IE",
+    "alpha3": "IRL",
+    "numeric_code": "372",
+    "phone_code": "+353"
+  },
+  {
+    "name": "Israel",
+    "alpha2": "IL",
+    "alpha3": "ISR",
+    "numeric_code": "376",
+    "phone_code": "+972"
+  },
+  {
+    "name": "Índia",
+    "alpha2": "IN",
+    "alpha3": "IND",
+    "numeric_code": "356",
+    "phone_code": "+91"
+  },
+  {
+    "name": "Itália",
+    "alpha2": "IT",
+    "alpha3": "ITA",
+    "numeric_code": "380",
+    "phone_code": "+39"
+  },
+  {
+    "name": "Japão",
+    "alpha2": "JP",
+    "alpha3": "JPN",
+    "numeric_code": "392",
+    "phone_code": "+81"
+  },
+  {
+    "name": "Coreia do Sul",
+    "alpha2": "KR",
+    "alpha3": "KOR",
+    "numeric_code": "410",
+    "phone_code": "+82"
+  },
+  {
+    "name": "México",
+    "alpha2": "MX",
+    "alpha3": "MEX",
+    "numeric_code": "484",
+    "phone_code": "+52"
+  },
+  {
+    "name": "Países Baixos",
+    "alpha2": "NL",
+    "alpha3": "NLD",
+    "numeric_code": "528",
+    "phone_code": "+31"
+  },
+  {
+    "name": "Noruega",
+    "alpha2": "NO",
+    "alpha3": "NOR",
+    "numeric_code": "578",
+    "phone_code": "+47"
+  },
+  {
+    "name": "Nova Zelândia",
+    "alpha2": "NZ",
+    "alpha3": "NZL",
+    "numeric_code": "554",
+    "phone_code": "+64"
+  },
+  {
+    "name": "Peru",
+    "alpha2": "PE",
+    "alpha3": "PER",
+    "numeric_code": "604",
+    "phone_code": "+51"
+  },
+  {
+    "name": "Polônia",
+    "alpha2": "PL",
+    "alpha3": "POL",
+    "numeric_code": "616",
+    "phone_code": "+48"
+  },
+  {
+    "name": "Portugal",
+    "alpha2": "PT",
+    "alpha3": "PRT",
+    "numeric_code": "620",
+    "phone_code": "+351"
+  },
+  {
+    "name": "Paraguai",
+    "alpha2": "PY",
+    "alpha3": "PRY",
+    "numeric_code": "600",
+    "phone_code": "+595"
+  },
+  {
+    "name": "Romênia",
+    "alpha2": "RO",
+    "alpha3": "ROU",
+    "numeric_code": "642",
+    "phone_code": "+40"
+  },
+  {
+    "name": "Rússia",
+    "alpha2": "RU",
+    "alpha3": "RUS",
+    "numeric_code": "643",
+    "phone_code": "+7"
+  },
+  {
+    "name": "Arábia Saudita",
+    "alpha2": "SA",
+    "alpha3": "SAU",
+    "numeric_code": "682",
+    "phone_code": "+966"
+  },
+  {
+    "name": "Suécia",
+    "alpha2": "SE",
+    "alpha3": "SWE",
+    "numeric_code": "752",
+    "phone_code": "+46"
+  },
+  {
+    "name": "Singapura",
+    "alpha2": "SG",
+    "alpha3": "SGP",
+    "numeric_code": "702",
+    "phone_code": "+65"
+  },
+  {
+    "name": "Tailândia",
+    "alpha2": "TH",
+    "alpha3": "THA",
+    "numeric_code": "764",
+    "phone_code": "+66"
+  },
+  {
+    "name": "Turquia",
+    "alpha2": "TR",
+    "alpha3": "TUR",
+    "numeric_code": "792",
+    "phone_code": "+90"
+  },
+  {
+    "name": "Taiwan",
+    "alpha2": "TW",
+    "alpha3": "TWN",
+    "numeric_code": "158",
+    "phone_code": "+886"
+  },
+  {
+    "name": "Ucrânia",
+    "alpha2": "UA",
+    "alpha3": "UKR",
+    "numeric_code": "804",
+    "phone_code": "+380"
+  },
+  {
+    "name": "Estados Unidos",
+    "alpha2": "US",
+    "alpha3": "USA",
+    "numeric_code": "840",
+    "phone_code": "+1"
+  },
+  {
+    "name": "Uruguai",
+    "alpha2": "UY",
+    "alpha3": "URY",
+    "numeric_code": "858",
+    "phone_code": "+598"
+  },
+  {
+    "name": "Venezuela",
+    "alpha2": "VE",
+    "alpha3": "VEN",
+    "numeric_code": "862",
+    "phone_code": "+58"
+  },
+  {
+    "name": "Vietnã",
+    "alpha2": "VN",
+    "alpha3": "VNM",
+    "numeric_code": "704",
+    "phone_code": "+84"
+  },
+  {
+    "name": "África do Sul",
+    "alpha2": "ZA",
+    "alpha3": "ZAF",
+    "numeric_code": "710",
+    "phone_code": "+27"
+  }
+]

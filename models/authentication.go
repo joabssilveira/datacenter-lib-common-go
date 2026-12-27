@@ -82,8 +82,13 @@ type AuthenticationRequestBodyIntegration struct {
 }
 
 type Authentication struct {
-	UUID  string `json:"uuid"`
-	Token string `json:"token"`
+	Model
+	UUID  string `json:"uuid" gorm:"column:uuid;primaryKey"`
+	Token string `json:"token" gorm:"column:token"`
+}
+
+func (Authentication) TableName() string {
+	return "dcenter.authentications"
 }
 
 // USED IN TOKEN ON FIELD ISS OF JWT TOKEN

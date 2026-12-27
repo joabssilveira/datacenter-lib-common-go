@@ -1,0 +1,65 @@
+[
+  { "name": "Secretaria de Segurança Pública", "code": "SSP" },
+  { "name": "Polícia Civil", "code": "PC" },
+  { "name": "Polícia Militar", "code": "PM" },
+  { "name": "Corpo de Bombeiros Militar", "code": "CBM" },
+  { "name": "Polícia Federal", "code": "PF" },
+
+  { "name": "Departamento Estadual de Trânsito", "code": "DETRAN" },
+  { "name": "Departamento Nacional de Trânsito", "code": "DENATRAN" },
+
+  { "name": "Tribunal Regional Eleitoral", "code": "TRE" },
+  { "name": "Justiça Eleitoral", "code": "JE" },
+  { "name": "Tribunal Superior Eleitoral", "code": "TSE" },
+
+  { "name": "Ministério da Justiça e Segurança Pública", "code": "MJSP" },
+  { "name": "Ministério das Relações Exteriores", "code": "MRE" },
+  { "name": "Ministério da Defesa", "code": "MD" },
+
+  { "name": "Exército Brasileiro", "code": "EB" },
+  { "name": "Marinha do Brasil", "code": "MB" },
+  { "name": "Força Aérea Brasileira", "code": "FAB" },
+
+  { "name": "Ordem dos Advogados do Brasil", "code": "OAB" },
+
+  { "name": "Conselho Regional de Medicina", "code": "CRM" },
+  { "name": "Conselho Regional de Engenharia e Agronomia", "code": "CREA" },
+  { "name": "Conselho Regional de Contabilidade", "code": "CRC" },
+  { "name": "Conselho Regional de Enfermagem", "code": "COREN" },
+  { "name": "Conselho Regional de Farmácia", "code": "CRF" },
+  { "name": "Conselho Regional de Odontologia", "code": "CRO" },
+  { "name": "Conselho Regional de Psicologia", "code": "CRP" },
+  { "name": "Conselho Regional de Serviço Social", "code": "CRESS" },
+
+  { "name": "Instituto Nacional de Identificação", "code": "INI" },
+  { "name": "Instituto Félix Pacheco", "code": "IFP" },
+
+  { "name": "Instituto de Identificação do Estado", "code": "IIE" },
+  { "name": "Instituto de Identificação Civil", "code": "IIC" },
+
+  { "name": "Secretaria de Segurança Pública do Estado", "code": "SSP-EST" },
+
+  { "name": "Cartório de Registro Civil", "code": "CRCIVIL" },
+  { "name": "Cartório de Notas", "code": "CN" },
+  { "name": "Cartório de Registro Geral de Imóveis", "code": "RGI" },
+
+  { "name": "Instituto Nacional do Seguro Social", "code": "INSS" },
+  { "name": "Secretaria da Receita Federal do Brasil", "code": "RFB" },
+
+  { "name": "Ministério da Fazenda", "code": "MF" },
+  { "name": "Ministério da Economia", "code": "MECO" },
+
+  { "name": "Instituto de Identificação Civil e Criminal", "code": "IICC" },
+
+  { "name": "Secretaria de Estado da Segurança Pública", "code": "SESP" },
+
+  { "name": "Departamento de Polícia Técnica", "code": "DPT" },
+  { "name": "Instituto Médico Legal", "code": "IML" },
+
+  { "name": "Polícia Técnico-Científica", "code": "PTC" },
+
+  { "name": "Secretaria de Defesa Social", "code": "SDS" },
+
+  { "name": "Identificação Civil Estadual", "code": "ICE" },
+  { "name": "Identificação Criminal Estadual", "code": "ICE-CRIM" }
+]
