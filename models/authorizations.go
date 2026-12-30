@@ -3,38 +3,33 @@ package dcmodels
 type AuthorizationKeys string
 
 const (
-	AuthorizationKeysSysAdm           AuthorizationKeys = "sysAdm"
-	AuthorizationKeysWorkgroupAdm     AuthorizationKeys = "workgroupAdm"
-	AuthorizationKeysWorkgroupUnitAdm AuthorizationKeys = "workgroupUnitAdm"
-	AuthorizationKeysUsersAdm         AuthorizationKeys = "usersAdm"
-
-	AuthorizationKeysCommon AuthorizationKeys = "common"
+	AuthorizationKeySysAdm           AuthorizationKeys = "sysAdm"
+	AuthorizationKeyWorkgroupAdm     AuthorizationKeys = "workgroupAdm"
+	AuthorizationKeyWorkgroupUnitAdm AuthorizationKeys = "workgroupUnitAdm"
+	AuthorizationKeyUsersAdm         AuthorizationKeys = "usersAdm"
 )
 
-type StrictOmitAuthorization struct {
+type AuthorizationOptions struct {
 	Key         string `json:"key"`
 	Description string `json:"description"`
+	Group       string `json:"group"`
 }
 
-var Authorizations = map[AuthorizationKeys]StrictOmitAuthorization{
-	AuthorizationKeysSysAdm: {
-		Key:         string(AuthorizationKeysSysAdm),
+var Authorizations = map[AuthorizationKeys]AuthorizationOptions{
+	AuthorizationKeySysAdm: {
+		Key:         string(AuthorizationKeySysAdm),
 		Description: "SysAdm",
 	},
-	AuthorizationKeysWorkgroupAdm: {
-		Key:         string(AuthorizationKeysWorkgroupAdm),
+	AuthorizationKeyWorkgroupAdm: {
+		Key:         string(AuthorizationKeyWorkgroupAdm),
 		Description: "Administrador do Grupo de Trabalho",
 	},
-	AuthorizationKeysWorkgroupUnitAdm: {
-		Key:         string(AuthorizationKeysWorkgroupUnitAdm),
+	AuthorizationKeyWorkgroupUnitAdm: {
+		Key:         string(AuthorizationKeyWorkgroupUnitAdm),
 		Description: "Administrador da Unidade",
 	},
-	AuthorizationKeysUsersAdm: {
-		Key:         string(AuthorizationKeysUsersAdm),
+	AuthorizationKeyUsersAdm: {
+		Key:         string(AuthorizationKeyUsersAdm),
 		Description: "Administrador de Usuários",
-	},
-	AuthorizationKeysCommon: {
-		Key:         string(AuthorizationKeysCommon),
-		Description: "Permissão Básica",
 	},
 }

@@ -22,7 +22,7 @@ func (s *Settings) DCenterDbConnStr() string {
 	}
 	return v
 }
-func (s *Settings) DCenterFwdReaderPwd() string {
+func (s *Settings) DCenterFdwReaderPwd() string {
 	v := instance.dcenterFdwReaderPwd
 	if fwork_go_common.IsEmpty(&v) {
 		panic(fmt.Sprintf("Invalid .env setting %s", SETTING_NAME_DCenterFdwReaderPwd))

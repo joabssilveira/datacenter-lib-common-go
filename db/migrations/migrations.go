@@ -59,7 +59,7 @@ func setupTables() *gormigrate.Migration {
 	}
 }
 
-func setupFwd(fdw_reader_pwd string) *gormigrate.Migration {
+func setupFdw(fdw_reader_pwd string) *gormigrate.Migration {
 	return &gormigrate.Migration{
 		ID: "00000001_J_001_dcenter_fdw",
 		Migrate: func(tx *gorm.DB) error {
@@ -83,7 +83,10 @@ func setupFwd(fdw_reader_pwd string) *gormigrate.Migration {
 			}
 
 			if err := db.Exec(`
-					GRANT CONNECT ON DATABASE sl7_dcenter TO dcenter_fdw_reader;
+					DO $$
+					BEGIN
+						EXECUTE format('GRANT CONNECT ON DATABASE %I TO dcenter_fdw_reader', current_database());
+					END $$;
 				`).Error; err != nil {
 				return err
 			}
@@ -112,7 +115,7 @@ func setupFwd(fdw_reader_pwd string) *gormigrate.Migration {
 }
 
 type MigrateSettings struct {
-	FwdReaderPwd string
+	FdwReaderPwd string
 }
 
 func Migrate(
@@ -121,7 +124,7 @@ func Migrate(
 ) error {
 	m := gormigrate.New(db.Db, gormigrate.DefaultOptions, []*gormigrate.Migration{
 		setupTables(),
-		setupFwd(settings.FwdReaderPwd),
+		setupFdw(settings.FdwReaderPwd),
 	})
 
 	return m.Migrate()

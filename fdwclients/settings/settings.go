@@ -10,10 +10,10 @@ import (
 )
 
 type Settings struct {
-	DCenterFwdDbName    string
-	DCenterFwdDbHost    string
-	DCenterFwdDbPort    string
-	DCenterFwdReaderPwd string
+	DCenterFdwDbName    string
+	DCenterFdwDbHost    string
+	DCenterFdwDbPort    string
+	DCenterFdwReaderPwd string
 }
 
 var (
@@ -30,22 +30,22 @@ func Instance() Settings {
 		}
 
 		instance = &Settings{
-			DCenterFwdDbName:    os.Getenv("DCENTER_FDW_DB_NAME"),
-			DCenterFwdDbHost:    os.Getenv("DCENTER_FDW_DB_HOST"),
-			DCenterFwdDbPort:    os.Getenv("DCENTER_FDW_DB_PORT"),
-			DCenterFwdReaderPwd: os.Getenv("DCENTER_FDW_READER_PWD"),
+			DCenterFdwDbName:    os.Getenv("DCENTER_FDW_DB_NAME"),
+			DCenterFdwDbHost:    os.Getenv("DCENTER_FDW_DB_HOST"),
+			DCenterFdwDbPort:    os.Getenv("DCENTER_FDW_DB_PORT"),
+			DCenterFdwReaderPwd: os.Getenv("DCENTER_FDW_READER_PWD"),
 		}
 
-		if fwork_go_common.IsEmpty(&instance.DCenterFwdDbName) {
+		if fwork_go_common.IsEmpty(&instance.DCenterFdwDbName) {
 			log.Fatal("Configuração inválida em .env: DCENTER_FDW_DB_NAME")
 		}
-		if fwork_go_common.IsEmpty(&instance.DCenterFwdDbHost) {
+		if fwork_go_common.IsEmpty(&instance.DCenterFdwDbHost) {
 			log.Fatal("Configuração inválida em .env: DCENTER_FDW_DB_HOST")
 		}
-		if fwork_go_common.IsEmpty(&instance.DCenterFwdDbPort) {
+		if fwork_go_common.IsEmpty(&instance.DCenterFdwDbPort) {
 			log.Fatal("Configuração inválida em .env: DCENTER_FDW_DB_PORT")
 		}
-		if fwork_go_common.IsEmpty(&instance.DCenterFwdReaderPwd) {
+		if fwork_go_common.IsEmpty(&instance.DCenterFdwReaderPwd) {
 			log.Fatal("Configuração inválida em .env: DCENTER_FDW_READER_PWD")
 		}
 	})

@@ -60,7 +60,7 @@ func AccessFromIntegrationClient(client dcmodels.IntegrationClient) Access {
 
 // IsSysAdm: tem a autorizacao sysAdm em qualquer grupo de trabalho ou unidade.
 func (a Access) IsSysAdm() bool {
-	sysAdm := string(dcmodels.AuthorizationKeysSysAdm)
+	sysAdm := string(dcmodels.AuthorizationKeySysAdm)
 	return slices.ContainsFunc(a.memberships, func(m Membership) bool {
 		return slices.Contains(m.Authorizations, sysAdm)
 	})
@@ -103,7 +103,7 @@ func (m Membership) grantsWorkgroup(keys []string) bool {
 	if m.WorkgroupUnitUUID != "" {
 		return false
 	}
-	workgroupAdm := string(dcmodels.AuthorizationKeysWorkgroupAdm)
+	workgroupAdm := string(dcmodels.AuthorizationKeyWorkgroupAdm)
 	return slices.ContainsFunc(m.Authorizations, func(key string) bool {
 		return key == workgroupAdm || slices.Contains(keys, key)
 	})

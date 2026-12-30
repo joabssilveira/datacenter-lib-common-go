@@ -27,7 +27,7 @@ func InitDb(migrate bool, defaultData bool) {
 			fwork_go_common.Ternary(
 				migrate,
 				&dcenter_migrations.MigrateSettings{
-					FwdReaderPwd: dcenterSettings.DCenterFwdReaderPwd(),
+					FdwReaderPwd: dcenterSettings.DCenterFdwReaderPwd(),
 				},
 				nil,
 			),

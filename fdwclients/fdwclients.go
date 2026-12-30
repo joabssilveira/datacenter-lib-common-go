@@ -10,7 +10,7 @@ import (
 	"gorm.io/gorm"
 )
 
-// deve ser chamado em bancos que sao clients do hub
+// deve ser chamado em bancos que sao clients do datacenter
 func MigrateDCenterFdwClientSetup() *gormigrate.Migration {
 	return &gormigrate.Migration{
 		ID: "00000001_J_001_dcenter_fdw_client_setup",
@@ -46,9 +46,9 @@ func MigrateDCenterFdwClientSetup() *gormigrate.Migration {
 						END IF;
 					END $$;
 				`,
-				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdDbHost),
-				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdDbPort),
-				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdDbName),
+				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFdwDbHost),
+				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFdwDbPort),
+				pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFdwDbName),
 			)
 
 			if err := db.Exec(sql).Error; err != nil {
@@ -70,7 +70,7 @@ func MigrateDCenterFdwClientSetup() *gormigrate.Migration {
 						OPTIONS (user 'dcenter_fdw_reader', password %s);
 					END IF;
 				END $$;
-				`, pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFwdReaderPwd))
+				`, pq.QuoteLiteral(dcenter_fdw_clients_settings.Instance().DCenterFdwReaderPwd))
 			if err := db.Exec(sql).Error; err != nil {
 				return err
 			}
@@ -102,7 +102,7 @@ func MigrateDCenterFdwClientSetup() *gormigrate.Migration {
 			}
 
 			// IMPORT FOREIGN TABLES
-			if err := db.Exec(`IMPORT FOREIGN SCHEMA public FROM SERVER dcenter_server INTO dcenter;`).Error; err != nil {
+			if err := db.Exec(`IMPORT FOREIGN SCHEMA dcenter FROM SERVER dcenter_server INTO dcenter;`).Error; err != nil {
 				return err
 			}
 

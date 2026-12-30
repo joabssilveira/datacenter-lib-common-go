@@ -16,7 +16,7 @@ type LegalPersonTypeOption struct {
 
 type LegalPerson struct {
 	Model
-	UUID string           `json:"uuid" gorm:"column:uuid;primaryKey"`
+	UUID string           `json:"uuid" gorm:"column:uuid;type:uuid;primaryKey"`
 	Type LegalPersonTypes `json:"type" gorm:"column:type"`
 	Name string           `json:"name" gorm:"column:name"`
 
@@ -33,7 +33,7 @@ type LegalPerson struct {
 	PersonData        *Person                       `json:"personData,omitempty" gorm:"foreignKey:LegalPersonUUID;references:UUID"`
 	CompanyData       *Company                      `json:"companyData,omitempty" gorm:"foreignKey:LegalPersonUUID;references:UUID"`
 
-	WorkgroupUUID string     `json:"workgroupUuid" gorm:"column:workgroup_uuid;primaryKey"`
+	WorkgroupUUID string     `json:"workgroupUuid" gorm:"column:workgroup_uuid;type:uuid;primaryKey"`
 	Workgroup     *Workgroup `json:"workgroup,omitempty" gorm:"foreignKey:WorkgroupUUID;references:UUID"`
 
 	WorkgroupUnit *WorkgroupUnit `json:"workgroupUnit,omitempty" gorm:"foreignKey:LegalPersonUUID;references:UUID"`
@@ -47,6 +47,7 @@ func (LegalPerson) TableName() string {
 
 type LegalPersonAddress struct {
 	Model
+	CrudStatus
 	UUID string `json:"uuid" gorm:"column:uuid;primaryKey"`
 
 	LegalPersonUUID string       `json:"legalPersonUuid" gorm:"column:legal_person_uuid"`
@@ -107,6 +108,7 @@ func (IdentityDocumentIssuer) TableName() string {
 // INSTANCIAS DOS DOCUMENTOS DAS ENTIDADES (RG DE JOAO)
 type LegalPersonIdentityDocument struct {
 	Model
+	CrudStatus
 	UUID string `json:"uuid" gorm:"column:uuid;primaryKey"`
 
 	LegalPersonUUID string       `json:"legalPersonUuid" gorm:"column:legal_person_uuid"`
@@ -253,6 +255,7 @@ func (HealthConditionCatalog) TableName() string {
 
 type PersonHealthCondition struct {
 	Model
+	CrudStatus
 	UUID string `json:"uuid" gorm:"column:uuid;primaryKey"`
 
 	PersonUUID string  `json:"personUuid" gorm:"column:person_uuid"`
@@ -287,6 +290,7 @@ func (Medication) TableName() string {
 
 type PersonMedication struct {
 	Model
+	CrudStatus
 	UUID string `json:"uuid" gorm:"column:uuid;primaryKey"`
 
 	PersonUUID string  `json:"personUuid" gorm:"column:person_uuid"`
@@ -313,4 +317,22 @@ type Company struct {
 
 func (Company) TableName() string {
 	return "dcenter.companies"
+}
+
+// CrudStatusType espelha o CrudModelStatusType de datacenter-lib-react-ts.
+type CrudStatusType int
+
+const (
+	CrudStatusTypeCreated CrudStatusType = iota
+	CrudStatusTypeUpdated
+	CrudStatusTypeDeleted
+)
+
+// CrudStatus recebe o que a tela fez com um item de lista. Nao vai pro banco nem volta nas consultas.
+type CrudStatus struct {
+	Status *CrudStatusType `json:"_status,omitempty" gorm:"-"`
+}
+
+func (s CrudStatus) Removed() bool {
+	return s.Status != nil && *s.Status == CrudStatusTypeDeleted
 }

@@ -15,7 +15,7 @@ type Model struct {
 
 type Workgroup struct {
 	Model
-	UUID string `json:"uuid" gorm:"column:uuid;primaryKey"`
+	UUID string `json:"uuid" gorm:"column:uuid;type:uuid;primaryKey"`
 	Name string `json:"name" gorm:"column:name"`
 
 	OwnerUuid string `json:"ownerUuid" gorm:"column:owner_uuid"`
@@ -47,10 +47,10 @@ func (Workgroup) TableName() string {
 
 type WorkgroupUnit struct {
 	Model
-	LegalPersonUUID string       `json:"legalPersonUuid" gorm:"column:legal_person_uuid;primaryKey"`
+	LegalPersonUUID string       `json:"legalPersonUuid" gorm:"column:legal_person_uuid;type:uuid;primaryKey"`
 	LegalPerson     *LegalPerson `json:"legalPerson,omitempty" gorm:"foreignKey:LegalPersonUUID;references:UUID"`
 
-	WorkgroupUUID string     `json:"workgroupUuid" gorm:"column:workgroup_uuid;primaryKey"`
+	WorkgroupUUID string     `json:"workgroupUuid" gorm:"column:workgroup_uuid;type:uuid;primaryKey"`
 	Workgroup     *Workgroup `json:"workgroup,omitempty" gorm:"foreignKey:WorkgroupUUID;references:UUID"`
 
 	UsersGroups []UsersGroup `json:"usersGroups,omitempty" gorm:"foreignKey:WorkgroupUnitUUID;references:LegalPersonUUID"`
@@ -202,6 +202,7 @@ type Authorization struct {
 	Model
 	Key         string `json:"key" gorm:"column:key;primaryKey"`
 	Description string `json:"description" gorm:"column:description"`
+	Group       string `json:"group" gorm:"column:group"`
 
 	UsersGroups []UsersGroupAuthorization `json:"usersGroups,omitempty" gorm:"foreignKey:AuthorizationKey;references:Key"`
 }
